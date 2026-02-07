@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz San Valentín</title>
+</head>
+
+<body style="
+  background:black;
+  color:white;
+  text-align:center;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  font-family:Arial;
+">
+<div class="estrellas"></div>
+  <h1 class="titulo">Feliz San Valentin, Mi pericote ❤️</h1>
+
+  <div style="
+    font-size:120px;
+    animation: latido 1s infinite;
+  ">❤️</div>
+
+  <p>
+    Para ti, mi amor.<br>
+    Gracias por cada momento juntos, cada risa y cada abrazo.
+  </p>
+
+  <div class="corazones">
+  <span>❤️</span>
+  <span>❤️</span>
+  <span>❤️</span>
+  <span>❤️</span>
+  <span>❤️</span>
+</div>
+<button onclick="activarMusica()" style="
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#e50914;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+">
+  ❤️ Activar música
+</button>
+
+<audio id="musica">
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function activarMusica() {
+    const audio = document.getElementById("musica");
+    audio.play().catch(error => {
+      console.log("Error al reproducir:", error);
+    });
+  }
+</script>
+  <style>
+    @keyframes latido {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+.corazones span {
+  position: absolute;
+  bottom: -50px;
+  font-size: 24px;
+  animation: flotar 6s linear infinite;
+}
+
+.corazones span:nth-child(1) { left: 20%; animation-delay: 0s; }
+.corazones span:nth-child(2) { left: 40%; animation-delay: 1s; }
+.corazones span:nth-child(3) { left: 60%; animation-delay: 2s; }
+.corazones span:nth-child(4) { left: 80%; animation-delay: 3s; }
+.corazones span:nth-child(5) { left: 50%; animation-delay: 4s; }
+
+@keyframes flotar {
+  0%   { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+ .estrellas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 100px 150px, white, transparent),
+    radial-gradient(2px 2px at 200px 80px, white, transparent),
+    radial-gradient(2px 2px at 300px 200px, white, transparent),
+    radial-gradient(2px 2px at 400px 50px, white, transparent);
+  background-size: 500px 500px;
+  animation: estrellas 20s linear infinite;
+  z-index: -1;
+}
+
+@keyframes estrellas {
+  from { background-position: 0 0; }
+  to { background-position: 0 500px; }
+}  
+.titulo {
+  font-size: 42px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+body {
+  background: black;
+}
+
+@media (max-width: 600px) {
+  h1.titulo {
+    font-size: 28px;
+  }
+
+  .heart {
+    font-size: 90px;
+  }
+
+  p {
+    font-size: 16px;
+    padding: 0 20px;
+  }
+
+  button {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}
+  </style>
+
+</body>
+</html>
